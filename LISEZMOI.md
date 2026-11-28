@@ -177,9 +177,15 @@ si besoin, ajuster le lien depuis MyTCI (École de tennis → « Bouton vers le
 planning des cours »). Tant que le fichier n'est pas là, le bouton mène à une
 adresse encore vide.
 
-Il n'y a **aucun lien automatique** entre MyTCI et le site : c'est délibéré,
-cela évite d'exposer une API publique et de coupler davantage les deux
-applications.
+Le site n'interroge jamais MyTCI et n'expose aucune API publique : c'est
+délibéré. Le lien se fait dans l'autre sens. Depuis MyTCI, le staff modifie
+certaines zones des pages (textes, actualités, bureau, galerie, partenaires…) ;
+MyTCI réécrit alors la page et la publie sur ce dépôt GitHub, puis Coolify
+reconstruit le site. Les zones concernées et leur syntaxe sont décrites dans
+[`ZONES.md`](ZONES.md).
+
+Conséquence : des commits « depuis MyTCI » arrivent directement sur `main`.
+Récupérer la dernière version (`git pull`) avant de modifier une page à la main.
 
 ## Informations qu'il manque au club
 
@@ -252,5 +258,5 @@ Console et y soumettre le sitemap.
 - **Photographies du club**, après vérification des autorisations de droit à
   l'image — mineurs en particulier
 - Compléter les informations listées plus haut
-- Alimenter les pages depuis MyTCI (étape suivante)
+- ~~Alimenter les pages depuis MyTCI~~ **Fait** (voir `ZONES.md`)
 - **Retirer le mode chantier** une fois le site complet (voir ci-dessus)
