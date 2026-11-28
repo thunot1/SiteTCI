@@ -29,7 +29,9 @@ doivent correspondre à la fiche d'inscription de la saison.
 - Toute la mise en forme dans `css/style.css`. Scripts par page dans `js/`.
 - Images dans `img/` : photos de bandeau en **WebP** (≤ 500 Ko, 1920 px de large
   maximum). Les photos publiées par MyTCI (équipe, galerie, juges, logos
-  partenaires) restent en JPEG, sous le nom attendu par MyTCI.
+  partenaires) sont nommées par MyTCI. Depuis novembre 2026, MyTCI les publie en
+  **WebP**, les plus anciennes restent en JPEG. Le code du site doit accepter les
+  deux formats (voir le repli de `js/galerie.js` et l'attribut `data-format`).
 - `_source/`, `ressources/` et `tests/` ne sont **pas publiés** (retirés par le
   `Dockerfile`). `ressources/` est hors dépôt.
 - Nouvelle page : l'ajouter à `sitemap.xml` et au menu de toutes les pages.

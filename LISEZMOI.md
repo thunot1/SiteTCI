@@ -53,7 +53,8 @@ La photo est le fichier **`img/accueil-hero.webp`** :
 Les autres photos de bandeau (`club-hero`, `competitions-hero`, `contact-hero`,
 `ecole-hero`, `galerie-hero`, `partenaires-hero`) et `plan-acces` sont aussi en
 WebP. Les photos gérées par MyTCI (équipe, galerie, juges, logos partenaires)
-restent en JPEG : MyTCI les publie sous ce nom.
+sont publiées par MyTCI sous le nom qu'il leur donne : en WebP depuis novembre
+2026, les plus anciennes restant en JPEG. La galerie sait afficher les deux.
 
 Si le fichier est absent, `js/accueil-hero.js` retire l'image et le dégradé
 rouge occupe la place : jamais d'image cassée, le rouge reste le filet de
