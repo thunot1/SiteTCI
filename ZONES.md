@@ -137,6 +137,11 @@ relaie par e-mail au bureau. **Rien n'est stocké sur ce site.** Conséquences :
 
 ### `competitions.html` (Compétitions)
 
+La page est en **deux parties**, séparées par un bandeau `.partie` numéroté
+(non éditable) : **1. La compétition par équipes** (championnats, résultats des
+équipes, rejoindre une équipe), puis **2. La compétition individuelle**
+(tournois, palmarès). L'encadrement et l'appel final viennent après.
+
 | Clé | Type | Contenu |
 |-----|------|---------|
 | `hero.titre` · `hero.texte` | simple | Bandeau |
@@ -145,8 +150,10 @@ relaie par e-mail au bureau. **Rien n'est stocké sur ce site.** Conséquences :
 | `equipes.intro` | simple | Championnats par équipes — introduction |
 | `equipes.avertissement` | simple | Bandeau orange — **à vider** quand la saison est arrêtée |
 | `epreuves-equipes` | liste | Fiches des championnats |
+| `equipes-resultats.intro` | simple | Résultats des équipes — introduction |
+| `bilans-equipes` | liste **générée** | Bilan de chaque équipe (victoires, défaites, nuls), mention et photo |
 | `tournois.intro` · `epreuves-tournois` | simple / liste | Tournois du club |
-| `palmares.saison` · `palmares.intro` · `palmares` | simple / liste | Résultats |
+| `palmares.saison` · `palmares.intro` · `palmares` | simple / liste | Palmarès individuel, par saison |
 | `rg.titre` · `rg.texte` | simple | Encadré Roland-Garros |
 | `sinscrire.intro` · `etapes` | simple / liste | Rejoindre une équipe |
 | `encadrement.intro` · `commissions` · `documents` | simple / liste | Encadrement |
@@ -155,6 +162,21 @@ relaie par e-mail au bureau. **Rien n'est stocké sur ce site.** Conséquences :
 > **Les détails d'une épreuve se saisissent en texte**, une ligne
 > `Libellé : valeur` par entrée, plutôt qu'en champs fixes : leur nombre et
 > leurs intitulés varient d'une épreuve à l'autre.
+>
+> **Bilans des équipes** (`bilans-equipes`) : comme `resultats`, le bloc est
+> reconstruit à chaque publication depuis le module Championnats, et absent de
+> `_SITE_ZONES`. MyTCI compte les victoires, défaites et nuls de chaque équipe ;
+> dans Site internet → Compétitions, on peut ajouter une **mention** (« Montée en
+> Division 1 »), une **photo** d'équipe (gardée entière, copiée dans
+> `img/resultats/`) ou **masquer** une équipe. La saison mise en avant suit la
+> même règle que la page Résultats ; les saisons passées sont repliées
+> (`details.bilans-archive`). Le bouton photo est un `.photo-ouvrir` : la page
+> charge `js/galerie.js`.
+>
+> **Palmarès par saison** : chaque carte porte `data-saison="2025-2026"`. La
+> saison la plus récente est affichée ; les précédentes sont repliées dans des
+> `details.palmares-archive` à l'intérieur de `.palmares`. Une carte sans saison
+> rejoint « Saisons précédentes » dès qu'une autre carte en a une.
 >
 > ⚠️ **Palmarès** : ne publier le nom d'un mineur qu'avec l'accord de ses
 > représentants légaux. L'avertissement est rappelé dans l'écran d'édition.
@@ -188,6 +210,19 @@ relaie par e-mail au bureau. **Rien n'est stocké sur ce site.** Conséquences :
 >   `js/galerie.js` les ouvre sans rien déduire du nom des fichiers.
 > - Une rencontre sans numéro de journée apparaît sous « Autres rencontres »,
 >   sans galerie possible.
+> - **Choix des championnats** : dans MyTCI, chaque championnat peut être retiré
+>   de la publication (case « Publier ce championnat sur le site »). Le choix
+>   vaut aussi pour les bilans de Compétitions.
+> - **Saisons figées** : à chaque publication de Résultats ou de Compétitions,
+>   MyTCI enregistre ce qui a été publié pour chaque saison (table
+>   `site_resultats_saisons`, photos comprises). Une saison passée est ensuite
+>   republiée **depuis cet instantané**, même si ses championnats ont été
+>   modifiés ou supprimés dans MyTCI : l'historique reste en ligne. Les photos,
+>   mentions et choix « masquer » modifiés ensuite dans MyTCI s'y appliquent
+>   (une galerie vidée retire ses photos). La saison courante est
+>   toujours relue depuis Championnats. « Mettre à jour depuis Championnats »
+>   (écran Résultats) efface l'instantané d'une saison encore présente dans
+>   MyTCI.
 
 ### `partenaires.html` (Partenaires)
 

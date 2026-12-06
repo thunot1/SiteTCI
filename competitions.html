@@ -9,7 +9,7 @@
   <link rel="icon" href="img/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="img/icone-tci.png">
   <meta name="theme-color" content="#C62222">
-  <link rel="stylesheet" href="css/style.css?v=2026120602">
+  <link rel="stylesheet" href="css/style.css?v=2026120603">
 </head>
 <body>
 
@@ -68,7 +68,7 @@
         <!--/z--></p>
         <div class="hero-vitrine-actions">
           <a class="btn btn-blanc" href="#sinscrire">Rejoindre une équipe</a>
-          <a class="btn btn-blanc-ligne" href="#palmares">Les résultats</a>
+          <a class="btn btn-blanc-ligne" href="#resultats-equipes">Les résultats</a>
         </div>
       </div>
     </div>
@@ -78,9 +78,10 @@
     <nav class="sommaire" aria-label="Sur cette page">
       <a href="#commencer">Débuter en compétition</a>
       <a href="#equipes">Championnats par équipes</a>
-      <a href="#tournois">Tournois</a>
-      <a href="#palmares">Résultats 2025-2026</a>
-      <a href="#sinscrire">S'inscrire</a>
+      <a href="#resultats-equipes">Résultats des équipes</a>
+      <a href="#sinscrire">Rejoindre une équipe</a>
+      <a href="#tournois">Tournois individuels</a>
+      <a href="#palmares">Palmarès</a>
       <a href="#encadrement">Encadrement</a>
     </nav>
   </div>
@@ -118,6 +119,20 @@ Vous aurez également la possibilité de participer aux championnats par équipe
       </div>
     </div>
   </section>
+
+  <!-- ── Partie 1 : la compétition par équipes ─────────────────
+       La page est en deux parties : tout ce qui concerne les équipes, puis
+       la compétition individuelle, qui se perdait auparavant entre les
+       championnats et leurs résultats. ──────────────────────────── -->
+  <div class="partie" id="par-equipes">
+    <div class="contenu">
+      <p class="partie-num" aria-hidden="true">1</p>
+      <div>
+        <h2 class="partie-titre">La compétition par équipes</h2>
+        <p>Les championnats, les résultats des équipes du club et la façon d'en rejoindre une.</p>
+      </div>
+    </div>
+  </div>
 
   <!-- ── Championnats par équipes ──────────────────────────────── -->
   <section class="section section-doux" id="equipes">
@@ -209,6 +224,88 @@ Vous aurez également la possibilité de participer aux championnats par équipe
     </div>
   </section>
 
+  <!-- ── Résultats des équipes ─────────────────────────────────
+       Le contenu entre les repères zl:bilans-equipes est reconstruit par
+       MyTCI à chaque publication de la page : bilan de chaque équipe tiré du
+       module Championnats, mention et photos saisies dans MyTCI. Ne pas le
+       modifier à la main : il serait écrasé. ─────────────────────── -->
+  <section class="section" id="resultats-equipes">
+    <div class="contenu">
+      <div class="section-tete">
+        <p class="surtitre">Championnats par équipes</p>
+        <h2>Les résultats des équipes</h2>
+        <p><!--z:equipes-resultats.intro-->Le bilan de chaque équipe du club&nbsp;: victoires,
+          défaites et matchs nuls de la saison. Le détail des rencontres, journée par
+          journée, est sur la page Résultats.<!--/z--></p>
+      </div>
+
+      <div class="bilans"><!--zl:bilans-equipes-->
+        <p class="res-vide">Les résultats des équipes seront publiés ici au fil de la saison.</p>
+      <!--/zl--></div>
+
+      <p class="palmares-suite">
+        <a class="btn btn-ligne" href="/resultats.html">Tous les résultats, journée par journée</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ── S'inscrire ────────────────────────────────────────────── -->
+  <section class="section section-doux" id="sinscrire">
+    <div class="contenu">
+      <div class="section-tete">
+        <p class="surtitre">La marche à suivre</p>
+        <h2>Rejoindre une équipe</h2>
+        <p><!--z:sinscrire.intro-->Dès qu’un championnat correspondant à votre catégorie d’âge sera organisé, le club vous contactera, quel que soit votre niveau. Il vous suffira alors de répondre à l’e-mail pour confirmer votre participation et être automatiquement inscrit.<!--/z--></p>
+      </div>
+
+      <div class="etapes"><!--zl:etapes-->
+        <div class="etape-carte">
+          <h3>Répondez au mail</h3>
+          <p>Répondez à l'e-mail reçu par le club.</p>
+        </div>
+        <div class="etape-carte">
+          <h3>Vous êtes inscrit dans une équipe</h3>
+          <p>Le responsable du championnat constitue les équipes selon les classements et les divisions obtenues. Vous serez contacté par le capitaine de votre équipe pour connaitre vos disponibilités sur les dates des rencontres.</p>
+        </div>
+        <div class="etape-carte">
+          <h3>Vos rencontres</h3>
+          <p>Le capitaine vous recontactera pour chaque date afin d'organiser le déplacement ou l'accueil de l'équipe adverse le jour de la rencontre.</p>
+        </div>
+      <!--/zl--></div>
+
+      <div class="mot" style="margin-top:36px">
+        <div>
+          <h3 style="font-size:22px;margin-bottom:12px">Une question sur la compétition&nbsp;?</h3>
+          <p>Écrivez au club à
+             <a href="mailto:tennisclubissois@live.fr">tennisclubissois@live.fr</a>
+             en précisant l'épreuve qui vous intéresse&nbsp;: votre message sera
+             transmis au responsable de la commission.</p>
+          <p style="margin-top:14px;color:var(--gris);font-size:15.5px">
+            Les adhérents retrouvent également les convocations et les
+            informations d'équipe dans l'application MyTCI.</p>
+        </div>
+
+        <div class="encart-cours">
+          <h3>Pas encore licencié&nbsp;?</h3>
+          <p>La licence FFT est comprise dans l'inscription annuelle au club, et
+             c'est elle qui ouvre l'accès à toutes les compétitions officielles.</p>
+          <a class="btn btn-blanc" href="/inscription.html">Voir les tarifs</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Partie 2 : la compétition individuelle ──────────────── -->
+  <div class="partie" id="en-individuel">
+    <div class="contenu">
+      <p class="partie-num" aria-hidden="true">2</p>
+      <div>
+        <h2 class="partie-titre">La compétition individuelle</h2>
+        <p>Les tournois organisés par le club et le palmarès de ses joueurs.</p>
+      </div>
+    </div>
+  </div>
+
   <!-- ── Tournois ──────────────────────────────────────────────── -->
   <section class="section" id="tournois">
     <div class="contenu">
@@ -284,7 +381,7 @@ Vous aurez également la possibilité de participer aux championnats par équipe
     <div class="contenu">
       <div class="section-tete">
         <p class="surtitre"><!--z:palmares.saison-->Saison 2025-2026<!--/z--></p>
-        <h2>Les résultats</h2>
+        <h2>Le palmarès</h2>
         <p><!--z:palmares.intro-->Une saison à 162 compétiteurs, deux finales départementales et une 
 première place de poule.<!--/z--></p>
       </div>
@@ -327,10 +424,6 @@ première place de poule.<!--/z--></p>
         </div>
       <!--/zl--></div>
 
-      <p class="palmares-suite">
-        <a class="btn btn-ligne" href="/resultats.html">Tous les résultats, journée par journée</a>
-      </p>
-
       <div class="regle" style="margin-top:26px">
         <h3><!--z:rg.titre-->Un joueur du club à Roland-Garros<!--/z--></h3>
         <p><!--z:rg.texte-->Un licencié du TCI a représenté le club au championnat de France
@@ -340,54 +433,8 @@ première place de poule.<!--/z--></p>
     </div>
   </section>
 
-  <!-- ── S'inscrire ────────────────────────────────────────────── -->
-  <section class="section" id="sinscrire">
-    <div class="contenu">
-      <div class="section-tete">
-        <p class="surtitre">La marche à suivre</p>
-        <h2>Rejoindre une équipe</h2>
-        <p><!--z:sinscrire.intro-->Dès qu’un championnat correspondant à votre catégorie d’âge sera organisé, le club vous contactera, quel que soit votre niveau. Il vous suffira alors de répondre à l’e-mail pour confirmer votre participation et être automatiquement inscrit.<!--/z--></p>
-      </div>
-
-      <div class="etapes"><!--zl:etapes-->
-        <div class="etape-carte">
-          <h3>Répondez au mail</h3>
-          <p>Répondez à l'e-mail reçu par le club.</p>
-        </div>
-        <div class="etape-carte">
-          <h3>Vous êtes inscrit dans une équipe</h3>
-          <p>Le responsable du championnat constitue les équipes selon les classements et les divisions obtenues. Vous serez contacté par le capitaine de votre équipe pour connaitre vos disponibilités sur les dates des rencontres.</p>
-        </div>
-        <div class="etape-carte">
-          <h3>Vos rencontres</h3>
-          <p>Le capitaine vous recontactera pour chaque date afin d'organiser le déplacement ou l'accueil de l'équipe adverse le jour de la rencontre.</p>
-        </div>
-      <!--/zl--></div>
-
-      <div class="mot" style="margin-top:36px">
-        <div>
-          <h3 style="font-size:22px;margin-bottom:12px">Une question sur la compétition&nbsp;?</h3>
-          <p>Écrivez au club à
-             <a href="mailto:tennisclubissois@live.fr">tennisclubissois@live.fr</a>
-             en précisant l'épreuve qui vous intéresse&nbsp;: votre message sera
-             transmis au responsable de la commission.</p>
-          <p style="margin-top:14px;color:var(--gris);font-size:15.5px">
-            Les adhérents retrouvent également les convocations et les
-            informations d'équipe dans l'application MyTCI.</p>
-        </div>
-
-        <div class="encart-cours">
-          <h3>Pas encore licencié&nbsp;?</h3>
-          <p>La licence FFT est comprise dans l'inscription annuelle au club, et
-             c'est elle qui ouvre l'accès à toutes les compétitions officielles.</p>
-          <a class="btn btn-blanc" href="/inscription.html">Voir les tarifs</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ── Encadrement ───────────────────────────────────────────── -->
-  <section class="section section-doux" id="encadrement">
+  <section class="section" id="encadrement">
     <div class="contenu">
       <div class="section-tete">
         <p class="surtitre">Qui s'en occupe</p>
@@ -511,6 +558,7 @@ première place de poule.<!--/z--></p>
 
 <script src="js/menu.js"></script>
 <script src="js/hero-vitrine.js"></script>
+<script src="js/galerie.js"></script>
 
 </body>
 </html>

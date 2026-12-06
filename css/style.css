@@ -1517,6 +1517,60 @@ a.vitrine-carte:hover {
   .res-photo img, .res-journee > summary::before { transition: none; }
 }
 
+/* ── Compétitions : deux parties (équipes, individuel) ───────────
+   Un bandeau sépare nettement la compétition par équipes de la compétition
+   individuelle, qui se perdait auparavant entre les sections d'équipes. */
+.partie { background: var(--encre); color: #fff; padding: 34px 0; }
+.partie .contenu { display: flex; align-items: center; gap: 22px; }
+.partie-num {
+  flex: none; width: 56px; height: 56px; border-radius: 50%; margin: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--rouge-fond); font-family: var(--serif); font-size: 28px; font-weight: 700;
+}
+.partie-titre { color: #fff; font-size: 28px; line-height: 1.2; margin: 0; }
+.partie p:not(.partie-num) { color: rgba(255,255,255,.82); margin: 4px 0 0; font-size: 16px; }
+@media (max-width: 620px) {
+  .partie .contenu { gap: 14px; }
+  .partie-num { width: 44px; height: 44px; font-size: 22px; }
+  .partie-titre { font-size: 22px; }
+}
+
+/* Bilans des équipes : produits par MyTCI depuis Championnats. */
+.bilans-saison { font-size: 21px; margin: 0 0 14px; }
+.bilans-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; align-items: start; }
+.bilan {
+  background: #fff; border: 1px solid var(--lisere); border-radius: var(--r-md);
+  overflow: hidden; display: flex; flex-direction: column; border-top: 4px solid var(--rouge);
+}
+.bilan-photo {
+  display: block; width: 100%; padding: 0; border: 0; margin: 0; cursor: pointer;
+  aspect-ratio: 16 / 10; background: var(--creme-fonce); overflow: hidden;
+}
+.bilan-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s cubic-bezier(.22,1,.36,1); }
+.bilan-photo:hover img { transform: scale(1.04); }
+.bilan-photo:focus-visible { outline: 3px solid var(--rouge); outline-offset: -3px; }
+.bilan-avec-photo { border-top: 0; }
+.bilan-corps { padding: 18px 20px 20px; }
+.bilan-contexte { color: var(--gris); font-size: 13.5px; margin: 0; }
+.bilan-equipe { font-size: 19px; margin: 4px 0 0; }
+.bilan-mention { font-family: var(--serif); color: var(--rouge-texte); font-size: 17px; font-weight: 600; margin: 6px 0 0; }
+.bilan-chiffres { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 12px 0 0; }
+.bilan-chiffres .res-score { min-width: 0; font-size: 13.5px; font-weight: 700; padding: 4px 10px; }
+.bilan-joues { color: var(--gris); font-size: 13.5px; margin-left: 4px; }
+.bilans-archive, .palmares-archive {
+  background: #fff; border: 1px solid var(--lisere); border-radius: var(--r-md); margin-top: 16px;
+}
+.bilans-archive > summary, .palmares-archive > summary {
+  padding: 14px 20px; font-weight: 700; cursor: pointer;
+}
+.bilans-archive[open], .palmares-archive[open] { padding: 0 16px 16px; }
+.bilans-archive[open] > summary, .palmares-archive[open] > summary { padding-left: 4px; }
+/* L'archive du palmarès est dans la grille des cartes : elle prend toute la largeur. */
+.palmares > .palmares-archive { grid-column: 1 / -1; margin-top: 0; }
+/* Colonnes fixes dans une saison repliée : une carte seule ne s'étire pas. */
+.palmares-archive .palmares { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+@media (prefers-reduced-motion: reduce) { .bilan-photo img { transition: none; } }
+
 /* ── Galerie ─────────────────────────────────────────────────── */
 
 .albums { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
