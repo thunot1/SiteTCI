@@ -93,7 +93,8 @@ base. Le nombre d'éléments peut varier.
 > **Photo de couverture d'un album** : c'est un fichier de `img/galerie/` du
 > dépôt, référencé par son nom (comme les logos partenaires). Sans photo,
 > l'album garde son vignette d'attente et la pastille « photos à fournir ».
-> L'**envoi** de photos depuis MyTCI n'est pas encore en place pour la galerie.
+> Les photos s'envoient depuis l'écran d'édition de MyTCI et sont copiées dans
+> `img/galerie/` à la publication de la page.
 >
 > ⚠️ **Droit à l'image** : ne publier une photo montrant une personne
 > reconnaissable qu'avec son accord — et celui des représentants légaux pour un
@@ -157,6 +158,36 @@ relaie par e-mail au bureau. **Rien n'est stocké sur ce site.** Conséquences :
 >
 > ⚠️ **Palmarès** : ne publier le nom d'un mineur qu'avec l'accord de ses
 > représentants légaux. L'avertissement est rappelé dans l'écran d'édition.
+
+### `resultats.html` (Résultats)
+
+| Clé | Type | Contenu |
+|-----|------|---------|
+| `hero.titre` · `hero.texte` | simple | Bandeau |
+| `resultats.intro` | simple | Introduction de la section des résultats |
+| `resultats` | liste **générée** | Toutes les rencontres, par championnat et par journée, avec les photos |
+| `appel.titre` · `appel.texte` | simple | Appel final |
+
+> **Le bloc `resultats` ne se saisit pas** : comme les actualités, il est
+> reconstruit à chaque publication de la page, à partir du module
+> **Championnats** de MyTCI (équipes, rencontres, numéro de journée, score).
+> Il est donc absent de la liste blanche `_SITE_ZONES`. Seuls les noms
+> d'équipes, divisions, poules, adversaires, dates, lieu (domicile/extérieur)
+> et scores sont publiés : **jamais les noms des joueurs**.
+>
+> - Le score est lu du côté du club (« 3-1 » = victoire), comme dans MyTCI.
+> - La saison mise en avant est la saison courante de MyTCI si elle a déjà des
+>   rencontres, sinon la plus récente ; les autres sont repliées dans
+>   « Saisons précédentes ». Chaque journée est un `<details>` : la dernière
+>   jouée est ouverte d'office.
+> - **Photos des journées** : ajoutées dans MyTCI (Site internet → Résultats),
+>   gardées entières (1 600 px, WebP), copiées dans `img/resultats/<id>.webp` à
+>   la publication. Une photo déjà en ligne à l'identique n'est pas renvoyée.
+>   Les vignettes sont des boutons `.photo-ouvrir` dont l'attribut `data-srcs`
+>   donne les adresses des images et `data-depart` la position : la visionneuse
+>   `js/galerie.js` les ouvre sans rien déduire du nom des fichiers.
+> - Une rencontre sans numéro de journée apparaît sous « Autres rencontres »,
+>   sans galerie possible.
 
 ### `partenaires.html` (Partenaires)
 

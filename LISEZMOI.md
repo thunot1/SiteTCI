@@ -16,6 +16,7 @@ le-club.html          Le club, installations, accès, règlements
 ecole-de-tennis.html  Groupes, créneaux, encadrement
 inscription.html      Tarifs, simulateur, marche à suivre
 competitions.html     Championnats, tournois, résultats
+resultats.html        Résultats de toutes les équipes, journée par journée (MyTCI)
 galerie.html          Albums photo (structure, sans photos)
 partenaires.html      Collectivités et entreprises
 contact.html          Écrire, appeler, trouver le club

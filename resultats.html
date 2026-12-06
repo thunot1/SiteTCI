@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Résultats des équipes — Tennis Club Issois</title>
+  <meta name="description" content="Résultats des équipes du Tennis Club Issois en championnat, journée par journée : scores, adversaires et photos des rencontres.">
+  <link rel="canonical" href="https://tennisclubissois.fr/resultats.html">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/icone-tci.png">
+  <meta name="theme-color" content="#C62222">
+  <link rel="stylesheet" href="css/style.css?v=20261206">
+</head>
+<body>
+
+<a class="saut-contenu" href="#contenu">Aller au contenu principal</a>
+
+<header class="entete">
+  <div class="entete-inner">
+    <a class="marque" href="/">
+      <img src="img/logo-tci.png" srcset="img/logo-tci.png 1x, img/logo-tci@2x.png 2x"
+           width="220" height="99" alt="Tennis Club Issois">
+      <span class="marque-lieu">Is-sur-Tille · Côte-d'Or</span>
+    </a>
+
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav"
+            aria-label="Ouvrir le menu">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 6h18M3 12h18M3 18h18"/>
+      </svg>
+    </button>
+
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="/">Accueil</a>
+      <a href="/le-club.html">Le club</a>
+      <a href="/ecole-de-tennis.html">École de tennis</a>
+      <a href="/competitions.html">Compétitions</a>
+      <a href="/resultats.html" aria-current="page">Résultats</a>
+      <a href="/galerie.html">Galerie</a>
+      <a href="/partenaires.html">Partenaires</a>
+      <a href="/contact.html">Contact</a>
+      <a class="btn btn-plein" href="/inscription.html">S'inscrire</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+
+  <!-- ── Bandeau Résultats — même signature que Compétitions ─────────── -->
+  <section class="hero-vitrine">
+    <div class="hero-vitrine-photo">
+      <img class="hero-vitrine-img" src="img/competitions-hero.webp" width="1600" height="900"
+           alt="Rencontre par équipes sur les courts du Tennis Club Issois.">
+      <span class="hero-vitrine-voile" aria-hidden="true"></span>
+    </div>
+    <div class="hero-vitrine-panneau">
+      <div class="hero-vitrine-contenu">
+        <h1><!--z:hero.titre-->Les résultats de nos équipes<!--/z--></h1>
+        <p class="hero-vitrine-sous"><!--z:hero.texte-->
+          Toutes les rencontres des équipes du club, journée par journée&nbsp;:
+          adversaires, scores et photos des week-ends de championnat.
+        <!--/z--></p>
+        <div class="hero-vitrine-actions">
+          <a class="btn btn-blanc" href="#resultats">Voir les résultats</a>
+          <a class="btn btn-blanc-ligne" href="/competitions.html">Les compétitions</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Résultats par journée ─────────────────────────────────
+       Le contenu entre les repères zl:resultats est reconstruit par MyTCI à
+       chaque publication, à partir du module Championnats (équipes,
+       rencontres, scores) et des photos associées à chaque journée. Ne pas
+       le modifier à la main : il serait écrasé. Les noms des joueurs n'y
+       figurent pas, seulement les équipes. ─────────────────────── -->
+  <section class="section" id="resultats">
+    <div class="contenu">
+      <div class="section-tete">
+        <p class="surtitre">Championnats par équipes</p>
+        <h2>Journée par journée</h2>
+        <p><!--z:resultats.intro-->Les scores sont lus du côté du club&nbsp;: «&nbsp;3-1&nbsp;»
+          signifie que notre équipe a gagné trois matchs à un. Cliquez sur une journée
+          pour l'afficher.<!--/z--></p>
+      </div>
+
+      <div class="resultats"><!--zl:resultats-->
+        <p class="res-vide">Les résultats des équipes seront publiés ici au fil des journées de championnat.</p>
+      <!--/zl--></div>
+    </div>
+  </section>
+
+  <section class="appel">
+    <div class="appel-lignes" aria-hidden="true">
+      <span class="a-h1"></span><span class="a-h2"></span>
+      <span class="a-v1"></span><span class="a-v2"></span><span class="a-filet"></span>
+    </div>
+    <div class="contenu">
+      <h2><!--z:appel.titre-->Venez encourager nos équipes<!--/z--></h2>
+      <p><!--z:appel.texte-->Les rencontres à domicile se jouent sur les courts du club, allée des
+         Soupirs. Envie de jouer à votre tour&nbsp;? Rejoignez une équipe.<!--/z--></p>
+      <div class="appel-actions">
+        <a class="btn btn-plein" href="/competitions.html#sinscrire">Rejoindre une équipe</a>
+        <a class="btn btn-ligne" href="/contact.html">Nous trouver</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pied">
+  <div class="contenu">
+    <div class="pied-grille">
+      <div>
+        <h4>Tennis Club Issois</h4>
+        <address>
+          Allée des Soupirs<br>
+          21120 Is-sur-Tille<br>
+          <a href="mailto:tennisclubissois@live.fr">tennisclubissois@live.fr</a><br>
+          <a href="tel:+33615761192">06 15 76 11 92</a>
+        </address>
+      </div>
+
+      <div>
+        <h4>Le club</h4>
+        <ul>
+          <li><a href="/le-club.html">Qui sommes-nous</a></li>
+          <li><a href="/le-club.html#installations">Installations</a></li>
+          <li><a href="/le-club.html#acces">Accès et plan</a></li>
+          <li><a href="/le-club.html#reglements">Règlements et chartes</a></li>
+          <li><a href="/galerie.html">Galerie</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Pratique</h4>
+        <ul>
+          <li><a href="/inscription.html">Tarifs et inscription</a></li>
+          <li><a href="/ecole-de-tennis.html#planning">Groupes et planning</a></li>
+          <li><a href="https://tenup.fft.fr" rel="noopener" target="_blank">Réserver un court (Ten'Up)</a></li>
+          <li><a href="/contact.html#liens">Liens utiles</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pied-bas">
+      <p>© 2026 Tennis Club Issois — Association loi 1901</p>
+      <p class="pied-legal">
+        <a href="/mentions-legales.html">Mentions légales</a>
+        <a href="/donnees-personnelles.html">Données personnelles</a>
+        <a href="/cookies.html">Cookies</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/menu.js"></script>
+<script src="js/hero-vitrine.js"></script>
+<script src="js/galerie.js"></script>
+
+</body>
+</html>

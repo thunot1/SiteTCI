@@ -124,6 +124,14 @@ a { color: var(--rouge-texte); }
 }
 .nav a:hover { background: var(--rouge-lave); color: var(--rouge-texte); }
 .nav a[aria-current="page"] { color: var(--rouge-texte); }
+/* Neuf entrées depuis l'ajout de « Résultats » : sur un écran moyen, juste
+   au-dessus du menu burger, on resserre les liens et on retire la localité
+   (déjà dans le pied de page) pour que le menu tienne sur une ligne. */
+@media (min-width: 941px) and (max-width: 1240px) {
+  .nav { gap: 2px; }
+  .nav a { padding: 9px 9px; font-size: 14.5px; }
+  .marque-lieu { display: none; }
+}
 
 .btn {
   display: inline-block; padding: 12px 22px; border-radius: var(--r-sm);
@@ -1373,6 +1381,122 @@ a.vitrine-carte:hover {
 }
 .resultat .qui { font-weight: 700; font-size: 16px; margin-top: 8px; }
 .resultat .ou { color: var(--gris); font-size: 14.5px; margin-top: 4px; }
+.palmares-suite { margin-top: 22px; }
+
+/* ── Page Résultats : toutes les équipes, journée par journée ──────
+   Le contenu est produit par MyTCI (module Championnats). Une journée est un
+   <details> : la page reste lisible avec beaucoup d'équipes, et elle marche
+   sans script. Seule la visionneuse des photos utilise js/galerie.js. */
+.res-saison + .res-archives { margin-top: 56px; }
+.res-saison-titre { font-size: 26px; margin: 0 0 18px; }
+.res-champ {
+  background: #fff; border: 1px solid var(--lisere); border-radius: var(--r-md);
+  box-shadow: var(--ombre); margin-bottom: 26px; overflow: hidden;
+}
+.res-champ-tete { padding: 22px 24px 16px; border-left: 4px solid var(--rouge); }
+.res-champ-tete h3 { font-size: 21px; margin: 0; }
+.res-champ-tete p { color: var(--gris); font-size: 14.5px; margin: 4px 0 0; }
+
+.res-journee { border-top: 1px solid var(--lisere); }
+.res-journee > summary {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px;
+  padding: 15px 24px; cursor: pointer; list-style: none;
+}
+.res-journee > summary::-webkit-details-marker { display: none; }
+.res-journee > summary::before {
+  content: ""; width: 9px; height: 9px; flex: none;
+  border-right: 2px solid var(--rouge-texte); border-bottom: 2px solid var(--rouge-texte);
+  transform: rotate(-45deg); transition: transform .2s ease; margin-right: 2px;
+}
+.res-journee[open] > summary::before { transform: rotate(45deg); }
+.res-journee > summary:hover { background: var(--creme); }
+.res-j-titre { font-weight: 700; font-size: 16.5px; }
+.res-j-date { color: var(--gris); font-size: 14.5px; }
+.res-j-bilan, .res-j-photo {
+  font-size: 13px; font-weight: 700; padding: 3px 11px; border-radius: 20px;
+  background: var(--sable); color: var(--encre);
+}
+.res-j-bilan { margin-left: auto; }
+.res-j-photo + .res-j-bilan { margin-left: 0; }
+.res-j-photo { margin-left: auto; background: var(--rouge-lave); color: var(--rouge-texte); }
+.res-j-avenir { background: transparent; color: var(--gris); border: 1px dashed var(--lisere); }
+
+.res-table-cadre { padding: 0 24px 6px; overflow-x: auto; }
+.res-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.res-table caption {        /* lu par les lecteurs d'écran, masqué à l'écran */
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+.res-table thead th {
+  text-align: left; font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em;
+  color: var(--gris); font-weight: 700; padding: 8px 10px; border-bottom: 2px solid var(--lisere);
+}
+.res-table td, .res-table tbody th {
+  text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--lisere); vertical-align: middle;
+}
+.res-table tbody tr:last-child > * { border-bottom: 0; }
+.res-equipe { display: block; font-weight: 700; }
+.res-detail { display: block; color: var(--gris); font-size: 13.5px; font-weight: 400; }
+.res-col-score { white-space: nowrap; }
+.res-score {
+  display: inline-block; min-width: 52px; text-align: center; font-weight: 800;
+  font-variant-numeric: tabular-nums; padding: 4px 10px; border-radius: var(--r-sm);
+  background: var(--sable); color: var(--encre);
+}
+.res-v { background: #E3F1E9; color: #1D5A3C; }
+.res-d { background: var(--rouge-lave); color: var(--rouge-texte); }
+.res-issue { margin-left: 8px; font-size: 13.5px; color: var(--gris); }
+.res-avenir { color: var(--gris); font-style: italic; font-size: 14px; }
+
+.res-photos { padding: 6px 24px 22px; }
+.res-photos-titre { font-weight: 700; font-size: 14.5px; margin: 8px 0 10px; }
+.res-photos-titre span { color: var(--gris); font-weight: 400; }
+.res-photos-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+.res-photo {
+  position: relative; display: block; padding: 0; border: 0; margin: 0; cursor: pointer;
+  border-radius: var(--r-sm); overflow: hidden; background: var(--creme-fonce); aspect-ratio: 4 / 3;
+}
+.res-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s cubic-bezier(.22,1,.36,1); }
+.res-photo:hover img { transform: scale(1.05); }
+.res-photo:focus-visible { outline: 3px solid var(--rouge); outline-offset: 2px; }
+.res-photo-plus {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(20,10,8,.55); color: #fff; font-size: 22px; font-weight: 800;
+}
+
+.res-archive {
+  background: #fff; border: 1px solid var(--lisere); border-radius: var(--r-md); margin-bottom: 14px;
+}
+.res-archive > summary { padding: 16px 22px; font-weight: 700; font-size: 17px; cursor: pointer; }
+.res-archive[open] { padding-bottom: 6px; }
+.res-archive[open] > summary { border-bottom: 1px solid var(--lisere); margin-bottom: 18px; }
+.res-archive .res-champ { margin: 0 16px 18px; box-shadow: none; }
+.res-vide {
+  background: var(--creme); border: 1px dashed var(--lisere); border-radius: var(--r-md);
+  padding: 26px; text-align: center; color: var(--gris);
+}
+
+/* Petit écran : chaque rencontre devient une carte, les intitulés de colonne
+   passent devant chaque valeur (attribut data-label). */
+@media (max-width: 680px) {
+  .res-champ-tete, .res-journee > summary { padding-left: 16px; padding-right: 16px; }
+  .res-table-cadre, .res-photos { padding-left: 16px; padding-right: 16px; }
+  .res-table thead { display: none; }
+  .res-table, .res-table tbody, .res-table tr, .res-table td, .res-table tbody th { display: block; }
+  .res-table tr { padding: 12px 0; border-bottom: 1px solid var(--lisere); }
+  .res-table tbody tr:last-child { border-bottom: 0; }
+  .res-table td, .res-table tbody th { border: 0; padding: 3px 0; }
+  .res-table td { display: flex; gap: 10px; }
+  .res-table td::before {
+    content: attr(data-label); flex: 0 0 92px; color: var(--gris); font-size: 13px;
+    text-transform: uppercase; letter-spacing: .03em; padding-top: 2px;
+  }
+  .res-j-bilan, .res-j-photo { margin-left: 0; }
+  .res-archive .res-champ { margin: 0 8px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .res-photo img, .res-journee > summary::before { transition: none; }
+}
 
 /* ── Galerie ─────────────────────────────────────────────────── */
 

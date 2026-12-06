@@ -8,9 +8,14 @@
  * img/galerie/<id>.jpg. Si une photo manque sous ce nom, l'autre format est
  * tenté une fois : un album qui mêle anciennes et nouvelles photos s'affiche.
  * Servi depuis le même domaine : autorisé par la politique de sécurité du site.
+ *
+ * Page Résultats : chaque vignette d'une journée est un bouton .photo-ouvrir
+ * qui porte directement les adresses des images (data-srcs, séparées par des
+ * espaces) et sa position dans la série (data-depart). La visionneuse s'ouvre
+ * sur cette photo, sans déduire de nom de fichier.
  */
 (function () {
-  var ouvrables = Array.prototype.slice.call(document.querySelectorAll('.album-ouvrir'));
+  var ouvrables = Array.prototype.slice.call(document.querySelectorAll('.album-ouvrir, .photo-ouvrir'));
   if (!ouvrables.length) return;
 
   // Visionneuse construite une seule fois, ajoutée en fin de page.
@@ -37,13 +42,13 @@
   var btnNext  = lb.querySelector('.lightbox-next');
   var btnClose = lb.querySelector('.lightbox-fermer');
 
-  var photos = [], index = 0, titre = '', declencheur = null, format = 'jpg';
+  var photos = [], index = 0, titre = '', declencheur = null, format = 'jpg', directs = false;
 
-  function chemin(id, ext) { return 'img/galerie/' + id + '.' + ext; }
+  function chemin(id, ext) { return directs ? id : 'img/galerie/' + id + '.' + ext; }
 
   // Photo introuvable sous le format attendu : on tente l'autre, une seule fois.
   img.addEventListener('error', function () {
-    if (!img.getAttribute('src') || img.dataset.repli) return;
+    if (directs || !img.getAttribute('src') || img.dataset.repli) return;
     img.dataset.repli = '1';
     img.src = chemin(photos[index], format === 'webp' ? 'jpg' : 'webp');
   });
@@ -59,9 +64,11 @@
     btnNext.style.display = multi ? '' : 'none';
   }
   function ouvrir(a) {
-    var data = (a.getAttribute('data-photos') || '').split(/\s+/).filter(Boolean);
+    directs = a.hasAttribute('data-srcs');
+    var data = (a.getAttribute(directs ? 'data-srcs' : 'data-photos') || '').split(/\s+/).filter(Boolean);
     if (!data.length) return;
-    photos = data; index = 0;
+    photos = data;
+    index = Math.min(Math.max(parseInt(a.getAttribute('data-depart'), 10) || 0, 0), data.length - 1);
     format = a.getAttribute('data-format') === 'webp' ? 'webp' : 'jpg';
     titre = a.getAttribute('data-titre') || '';
     declencheur = a;
