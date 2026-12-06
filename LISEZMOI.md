@@ -189,6 +189,11 @@ reconstruit le site. Les zones concernées et leur syntaxe sont décrites dans
 Conséquence : des commits « depuis MyTCI » arrivent directement sur `main`.
 Récupérer la dernière version (`git pull`) avant de modifier une page à la main.
 
+**Cache des navigateurs** : la feuille de style et les scripts sont gardés
+7 jours (`nginx.conf`). Après une modification de `css/style.css` ou d'un
+script, changer le numéro `?v=…` de son lien dans **toutes** les pages qui
+le chargent, sinon les visiteurs déjà venus garderont l'ancienne version.
+
 ## Informations qu'il manque au club
 
 Signalées dans les pages par une pastille orange **« à préciser »** ou

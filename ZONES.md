@@ -200,8 +200,8 @@ La page est en **deux parties**, séparées par un bandeau `.partie` numéroté
 > - Le score est lu du côté du club (« 3-1 » = victoire), comme dans MyTCI.
 > - La saison mise en avant est la saison courante de MyTCI si elle a déjà des
 >   rencontres, sinon la plus récente ; les autres sont repliées dans
->   « Saisons précédentes ». Chaque journée est un `<details>` : la dernière
->   jouée est ouverte d'office.
+>   « Saisons précédentes ». Chaque journée est un `<details>` **replié** :
+>   seule la saison mise en avant est dépliée, on ouvre la journée voulue.
 >   Chaque rencontre y est une ligne compacte (`ul.res-matchs > li.res-match`) :
 >   l'équipe du club, le score et son issue, l'adversaire et le lieu. La date
 >   n'est répétée sur chaque ligne que si la journée s'étale sur plusieurs jours ;
