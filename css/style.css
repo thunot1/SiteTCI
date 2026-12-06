@@ -124,13 +124,26 @@ a { color: var(--rouge-texte); }
 }
 .nav a:hover { background: var(--rouge-lave); color: var(--rouge-texte); }
 .nav a[aria-current="page"] { color: var(--rouge-texte); }
-/* Neuf entrées depuis l'ajout de « Résultats » : sur un écran moyen, juste
-   au-dessus du menu burger, on resserre les liens et on retire la localité
-   (déjà dans le pied de page) pour que le menu tienne sur une ligne. */
-@media (min-width: 941px) and (max-width: 1240px) {
+/* Bouton « S'inscrire » du menu : .nav a (brun) l'emportait sur le blanc de
+   .btn-plein, soit un texte brun sur rouge à 2,5:1 de contraste. */
+.nav a.btn-plein, .nav a.btn-plein:hover { color: #fff; }
+/* Neuf entrées depuis l'ajout de « Résultats » : l'en-tête plafonne à
+   1160 px, le menu ne tenait plus sur une ligne (« Le club », « École de
+   tennis » passaient sur deux lignes, vérifié dans le navigateur). Sur
+   ordinateur, la localité quitte l'en-tête (elle reste dans le pied de
+   page) et les libellés ne se coupent plus ; on resserre en dessous de
+   1240 px, et plus encore juste au-dessus du menu burger. */
+@media (min-width: 941px) {
   .nav { gap: 2px; }
-  .nav a { padding: 9px 9px; font-size: 14.5px; }
+  .nav a { white-space: nowrap; }
   .marque-lieu { display: none; }
+}
+@media (min-width: 941px) and (max-width: 1240px) {
+  .nav a { padding: 9px 9px; font-size: 14.5px; }
+}
+@media (min-width: 941px) and (max-width: 1020px) {
+  .nav a { padding: 9px 7px; }
+}
 }
 
 .btn {
@@ -1422,7 +1435,13 @@ a.vitrine-carte:hover {
 .res-j-avenir { background: transparent; color: var(--gris); border: 1px dashed var(--lisere); }
 
 .res-table-cadre { padding: 0 24px 6px; overflow-x: auto; }
-.res-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.res-table { width: 100%; border-collapse: collapse; font-size: 15px; table-layout: fixed; }
+/* Largeurs fixes : les colonnes restent alignées d'une journée à l'autre. */
+.res-table thead th:nth-child(1) { width: 30%; }
+.res-table thead th:nth-child(2) { width: 25%; }
+.res-table thead th:nth-child(3) { width: 14%; }
+.res-table thead th:nth-child(4) { width: 12%; }
+.res-table thead th:nth-child(5) { width: 19%; }
 .res-table caption {        /* lu par les lecteurs d'écran, masqué à l'écran */
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
