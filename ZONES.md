@@ -202,12 +202,19 @@ La page est en **deux parties**, séparées par un bandeau `.partie` numéroté
 >   rencontres, sinon la plus récente ; les autres sont repliées dans
 >   « Saisons précédentes ». Chaque journée est un `<details>` : la dernière
 >   jouée est ouverte d'office.
+>   Chaque rencontre y est une ligne compacte (`ul.res-matchs > li.res-match`) :
+>   l'équipe du club, le score et son issue, l'adversaire et le lieu. La date
+>   n'est répétée sur chaque ligne que si la journée s'étale sur plusieurs jours ;
+>   sinon elle figure une fois, dans le résumé de la journée.
 > - **Photos des journées** : ajoutées dans MyTCI (Site internet → Résultats),
 >   gardées entières (1 600 px, WebP), copiées dans `img/resultats/<id>.webp` à
 >   la publication. Une photo déjà en ligne à l'identique n'est pas renvoyée.
 >   Les vignettes sont des boutons `.photo-ouvrir` dont l'attribut `data-srcs`
 >   donne les adresses des images et `data-depart` la position : la visionneuse
 >   `js/galerie.js` les ouvre sans rien déduire du nom des fichiers.
+> - **Légende d'une photo** (l'équipe, par exemple) : saisie sous la vignette dans
+>   MyTCI, affichée sur la vignette (`.res-photo-legende`) et dans la visionneuse
+>   (`data-legendes`, liste JSON des légendes dans l'ordre de `data-srcs`).
 > - Une rencontre sans numéro de journée apparaît sous « Autres rencontres »,
 >   sans galerie possible.
 > - **Choix des championnats** : dans MyTCI, chaque championnat peut être retiré

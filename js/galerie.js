@@ -13,7 +13,9 @@
  * vignette est un bouton .photo-ouvrir
  * qui porte directement les adresses des images (data-srcs, séparées par des
  * espaces) et sa position dans la série (data-depart). La visionneuse s'ouvre
- * sur cette photo, sans déduire de nom de fichier.
+ * sur cette photo, sans déduire de nom de fichier. data-legendes (facultatif)
+ * donne, en JSON et dans le même ordre, la légende de chaque photo (l'équipe,
+ * par exemple), affichée avant le titre.
  */
 (function () {
   var ouvrables = Array.prototype.slice.call(document.querySelectorAll('.album-ouvrir, .photo-ouvrir'));
@@ -43,7 +45,7 @@
   var btnNext  = lb.querySelector('.lightbox-next');
   var btnClose = lb.querySelector('.lightbox-fermer');
 
-  var photos = [], index = 0, titre = '', declencheur = null, format = 'jpg', directs = false;
+  var photos = [], legendes = [], index = 0, titre = '', declencheur = null, format = 'jpg', directs = false;
 
   function chemin(id, ext) { return directs ? id : 'img/galerie/' + id + '.' + ext; }
 
@@ -57,8 +59,9 @@
   function montrer() {
     delete img.dataset.repli;
     img.src = chemin(photos[index], format);
-    img.alt = titre + ' — photo ' + (index + 1);
-    legende.textContent = titre;
+    var leg = legendes[index] || '';
+    img.alt = leg || (titre + ' — photo ' + (index + 1));
+    legende.textContent = leg ? leg + (titre ? ' · ' + titre : '') : titre;
     var multi = photos.length > 1;
     compteur.textContent = multi ? (index + 1) + ' / ' + photos.length : '';
     btnPrev.style.display = multi ? '' : 'none';
@@ -72,6 +75,9 @@
     index = Math.min(Math.max(parseInt(a.getAttribute('data-depart'), 10) || 0, 0), data.length - 1);
     format = a.getAttribute('data-format') === 'webp' ? 'webp' : 'jpg';
     titre = a.getAttribute('data-titre') || '';
+    legendes = [];
+    try { legendes = JSON.parse(a.getAttribute('data-legendes') || '[]'); } catch (e) {}
+    if (!Array.isArray(legendes)) legendes = [];
     declencheur = a;
     montrer();
     lb.hidden = false;
