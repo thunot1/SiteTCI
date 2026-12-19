@@ -1223,7 +1223,10 @@ a { color: var(--rouge-texte); }
   border-radius: var(--r-md); overflow: hidden; max-width: 560px;
   display: flex; flex-direction: column;
 }
-.offre-image { background: var(--creme); border-bottom: 1px solid var(--lisere); }
+.offre-image {
+  display: block; width: 100%; padding: 0; border: 0; border-bottom: 1px solid var(--lisere);
+  background: var(--creme);
+}
 .offre-image img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
 .offre-corps { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; align-items: flex-start; }
 .offre-partenaire { font-size: 13px; font-weight: 700; color: var(--rouge-texte); letter-spacing: .04em; }
@@ -1239,6 +1242,31 @@ a { color: var(--rouge-texte); }
 
 /* Aucune offre en ligne : le sommaire ne renvoie pas vers un vide. */
 body:not(:has(.offre)) .sommaire a[href="#offres-partenaires"] { display: none; }
+
+/* Image d'une « info du jour » (accueil) : miniature entière, à droite du texte. */
+.info-jour > span:last-of-type { flex: 1; min-width: 0; }
+.info-image {
+  flex: none; width: 96px; height: 96px; padding: 0; overflow: hidden;
+  background: var(--creme); border: 1px solid var(--lisere); border-radius: var(--r-sm);
+}
+.info-image img { width: 100%; height: 100%; object-fit: contain; }
+/* Sur mobile, la miniature passe sous le texte, alignée avec lui. */
+@media (max-width: 560px) {
+  .info-jour { flex-wrap: wrap; }
+  .info-jour > span:last-of-type { flex: 1 1 calc(100% - 56px); }
+  .info-image { margin-left: 56px; }
+}
+
+/* Images qui s'ouvrent en grand (offres, infos du jour) : la loupe le signale,
+   y compris au doigt où il n'y a pas de survol. */
+button.offre-image, .info-image { position: relative; cursor: zoom-in; }
+button.offre-image::after, .info-image::after {
+  content: ""; position: absolute; right: 5px; bottom: 5px; width: 26px; height: 26px; border-radius: 50%;
+  background: rgba(42,35,32,.78) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6'/%3E%3Cpath d='m20 20-4.5-4.5M11 8.5v5M8.5 11h5'/%3E%3C/svg%3E") center / 16px no-repeat;
+}
+button.offre-image:hover::after, .info-image:hover::after { background-color: var(--rouge-fond); }
+button.offre-image:focus-visible { outline: 3px solid var(--rouge); outline-offset: -3px; }
+.info-image:focus-visible { outline: 3px solid var(--rouge); outline-offset: 2px; }
 
 /* Lien d'une « info du jour » (accueil) : visible comme un lien, facile à viser. */
 .info-lien {

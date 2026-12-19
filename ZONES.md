@@ -53,7 +53,7 @@ base. Le nombre d'éléments peut varier.
 | `hero.titre` | simple | Bandeau — titre principal | saisie libre |
 | `hero.texte` | simple | Bandeau — paragraphe | saisie libre |
 | `chiffres` | liste | Les 4 chiffres clés | 3 dérivables de la base, à confirmer |
-| `infos-jour` | liste | Bandeau « Infos du jour » (sujet, couleur, texte, **lien facultatif**) — vide, il disparaît | saisie libre |
+| `infos-jour` | liste | Bandeau « Infos du jour » (sujet, couleur, texte, **image** et **lien facultatifs**) — vide, il disparaît | saisie libre |
 | `logos-partenaires` | liste | Logos de la section « Nos partenaires » | saisie libre |
 | `actus.intro` | simple | Actualités — phrase d'introduction | saisie libre |
 | `actus` | liste | Les cartes d'actualité | module Actualités existant |
@@ -256,6 +256,11 @@ La page est en **deux parties**, séparées par un bandeau `.partie` numéroté
 > alors refaire le lien depuis l'accueil. Les images sont envoyées depuis MyTCI
 > et copiées dans `img/offres/` à la publication. Le lien « Offres partenaires »
 > du sommaire est masqué par le CSS tant qu'aucune offre n'est en ligne.
+>
+> **Images des offres et des infos du jour** : chacune est un bouton
+> `.photo-ouvrir` (`data-srcs`, `data-titre`) que `js/galerie.js` ouvre en
+> grand ; les pages `index.html` et `partenaires.html` chargent donc ce script.
+> Celles des infos du jour sont copiées dans `img/infos/`.
 >
 > **Liens des offres et des infos du jour** : une page du site
 > (`/partenaires.html#offres-partenaires`), ouverte dans le même onglet, ou une

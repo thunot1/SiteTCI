@@ -9,8 +9,9 @@
  * tenté une fois : un album qui mêle anciennes et nouvelles photos s'affiche.
  * Servi depuis le même domaine : autorisé par la politique de sécurité du site.
  *
- * Pages Résultats et Compétitions (photo du bilan d'une équipe) : chaque
- * vignette est un bouton .photo-ouvrir
+ * Pages Résultats et Compétitions (photo du bilan d'une équipe), accueil (image
+ * d'une info du jour) et Partenaires (image d'une offre) : chaque vignette est un
+ * bouton .photo-ouvrir
  * qui porte directement les adresses des images (data-srcs, séparées par des
  * espaces) et sa position dans la série (data-depart). La visionneuse s'ouvre
  * sur cette photo, sans déduire de nom de fichier. data-legendes (facultatif)
