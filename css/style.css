@@ -144,7 +144,6 @@ a { color: var(--rouge-texte); }
 @media (min-width: 941px) and (max-width: 1020px) {
   .nav a { padding: 9px 7px; }
 }
-}
 
 .btn {
   display: inline-block; padding: 12px 22px; border-radius: var(--r-sm);
@@ -1211,6 +1210,40 @@ a { color: var(--rouge-texte); }
 .lien-seul {
   display: inline-flex; align-items: center; gap: 6px;
   padding: 10px 0; font-weight: 700;
+}
+
+/* ── Offres partenaires ──────────────────────────────────────── */
+
+/* Les cartes sont écrites par MyTCI. L'image est montrée entière : c'est
+   souvent une affiche, qu'un recadrage couperait. Sans image, la carte ne
+   garde que son texte. */
+.offres { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 20px; }
+.offre {
+  background: #fff; border: 1px solid var(--lisere); border-top: 4px solid var(--rouge);
+  border-radius: var(--r-md); overflow: hidden; max-width: 560px;
+  display: flex; flex-direction: column;
+}
+.offre-image { background: var(--creme); border-bottom: 1px solid var(--lisere); }
+.offre-image img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+.offre-corps { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; align-items: flex-start; }
+.offre-partenaire { font-size: 13px; font-weight: 700; color: var(--rouge-texte); letter-spacing: .04em; }
+.offre h3 { font-size: 21px; margin: 6px 0 8px; }
+.offre-texte { color: var(--gris); font-size: 15.5px; margin-bottom: 18px; }
+/* Les boutons s'alignent en bas, quelle que soit la longueur des textes. */
+.offre-lien { margin-top: auto; }
+/* L'offre visée par un lien de l'accueil se repère d'un coup d'œil, sans
+   passer sous l'en-tête collant. */
+.offre { scroll-margin-top: 100px; }
+#offres-partenaires { scroll-margin-top: 40px; }
+.offre:target { border-color: var(--rouge); box-shadow: var(--ombre-forte); }
+
+/* Aucune offre en ligne : le sommaire ne renvoie pas vers un vide. */
+body:not(:has(.offre)) .sommaire a[href="#offres-partenaires"] { display: none; }
+
+/* Lien d'une « info du jour » (accueil) : visible comme un lien, facile à viser. */
+.info-lien {
+  display: inline-block; padding: 4px 0; margin-left: 4px;
+  color: var(--rouge-texte); font-weight: 700;
 }
 
 /* ── Vitrine des partenaires ─────────────────────────────────── */

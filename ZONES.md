@@ -53,6 +53,8 @@ base. Le nombre d'éléments peut varier.
 | `hero.titre` | simple | Bandeau — titre principal | saisie libre |
 | `hero.texte` | simple | Bandeau — paragraphe | saisie libre |
 | `chiffres` | liste | Les 4 chiffres clés | 3 dérivables de la base, à confirmer |
+| `infos-jour` | liste | Bandeau « Infos du jour » (sujet, couleur, texte, **lien facultatif**) — vide, il disparaît | saisie libre |
+| `logos-partenaires` | liste | Logos de la section « Nos partenaires » | saisie libre |
 | `actus.intro` | simple | Actualités — phrase d'introduction | saisie libre |
 | `actus` | liste | Les cartes d'actualité | module Actualités existant |
 | `mot.citation` | simple | Mot du président — citation | saisie libre |
@@ -236,6 +238,7 @@ La page est en **deux parties**, séparées par un bandeau `.partie` numéroté
 | Clé | Type | Contenu |
 |-----|------|---------|
 | `hero.titre` · `hero.texte` | simple | Bandeau |
+| `offres` | liste | « Offres partenaires » (image, titre, partenaire, texte, lien) — vide, la section disparaît |
 | `partenaires.intro` | simple | Nos partenaires — introduction |
 | `publics.titre` · `publics` | simple / liste | Collectivités publiques |
 | `prives.titre` · `prives` | simple / liste | Entreprises partenaires |
@@ -245,6 +248,19 @@ La page est en **deux parties**, séparées par un bandeau `.partie` numéroté
 | `visibilite.intro` | simple | Ce que nous proposons |
 | `devenir.intro` · `etapes` | simple / liste | La démarche |
 | `appel.titre` · `appel.texte` | simple | Appel final |
+
+> **Les offres partenaires** : MyTCI écrit la section entière (titre compris),
+> dans `<div id="offres-partenaires">` qui reste hors de la zone : c'est l'ancre
+> visée par l'accueil. Chaque offre porte aussi la sienne, `#offre-<titre>`
+> (minuscules, sans accents) : **renommer une offre change son adresse**, il faut
+> alors refaire le lien depuis l'accueil. Les images sont envoyées depuis MyTCI
+> et copiées dans `img/offres/` à la publication. Le lien « Offres partenaires »
+> du sommaire est masqué par le CSS tant qu'aucune offre n'est en ligne.
+>
+> **Liens des offres et des infos du jour** : une page du site
+> (`/partenaires.html#offres-partenaires`), ouverte dans le même onglet, ou une
+> adresse `http(s)` externe, ouverte dans un nouvel onglet. Toute autre forme
+> (`javascript:`…) est écartée par MyTCI.
 
 > **Une carte partenaire prend quatre formes** selon ce qui est saisi : avec ou
 > sans logo, cliquable ou non. Le fichier logo doit exister dans
