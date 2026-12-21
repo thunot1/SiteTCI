@@ -1719,6 +1719,36 @@ a.vitrine-carte:hover {
   padding: 4px 11px; border-radius: 20px;
 }
 
+/* Album à sous-albums (une compétition sur plusieurs semaines : un sous-album
+   par journée). Il occupe toute la largeur de la grille : sa couverture et sa
+   description en tête, puis ses sous-albums en petites cartes. La couverture
+   ouvre toutes les photos ; chaque sous-album, les siennes. */
+.album-groupe { grid-column: 1 / -1; }
+.album-groupe-tete {
+  display: grid; grid-template-columns: minmax(220px, 340px) 1fr; align-items: center;
+  border-bottom: 1px solid var(--lisere);
+}
+.album-groupe-tete > .album-vignette,
+.album-groupe-tete .album-ouvrir .album-vignette { border-bottom: 0; }
+.album-groupe-compte { margin-top: 10px; font-size: 13.5px; font-weight: 700; color: var(--rouge); }
+.sous-albums {
+  list-style: none; margin: 0; padding: 18px 22px 22px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px;
+}
+.sous-album {
+  background: #fff; border: 1px solid var(--lisere); border-radius: var(--r-md);
+  overflow: hidden; display: flex; flex-direction: column;
+}
+.sous-album .album-corps { padding: 12px 14px; }
+.sous-album h4 { font-size: 15px; margin-bottom: 4px; }
+.sous-album .album-corps p { font-size: 13.5px; }
+@media (max-width: 720px) {
+  .album-groupe-tete { grid-template-columns: 1fr; }
+  .album-groupe-tete > .album-vignette,
+  .album-groupe-tete .album-ouvrir .album-vignette { border-bottom: 1px solid var(--lisere); }
+  .sous-albums { padding: 14px; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+}
+
 /* ── Visionneuse (lightbox) ─────────────────────────────────────── */
 .lightbox {
   position: fixed; inset: 0; z-index: 1000;

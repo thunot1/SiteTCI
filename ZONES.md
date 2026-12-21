@@ -87,7 +87,7 @@ base. Le nombre d'éléments peut varier.
 | `hero.titre` · `hero.texte` | simple | Bandeau |
 | `galerie.avertissement` | simple | Bandeau « en construction » — **à vider** au lancement |
 | `albums.intro` | simple | Introduction des albums |
-| `albums` | liste | Albums (titre, description, fichier de couverture) |
+| `albums` | liste | Albums (titre, description, photos) ; un album peut avoir des **sous-albums** |
 | `contribuer.titre` · `contribuer.texte` | simple | « Vous avez des photos ? » |
 | `droitimage.titre` · `droitimage.texte` | simple | Encadré droit à l'image |
 | `appel.titre` · `appel.texte` | simple | Appel final |
@@ -98,6 +98,18 @@ base. Le nombre d'éléments peut varier.
 > Les photos s'envoient depuis l'écran d'édition de MyTCI et sont copiées dans
 > `img/galerie/` à la publication de la page.
 >
+> **Sous-albums** : un événement sur plusieurs semaines (un championnat) a un
+> sous-album par journée. L'album devient alors un `article.album.album-groupe`,
+> qui occupe toute la largeur de la grille : en tête (`.album-groupe-tete`) sa
+> couverture, son titre, sa description et le compte
+> (`p.album-groupe-compte`, « 4 albums · 32 photos ») ; puis une liste
+> `ul.sous-albums` de `li.sous-album` (vignette, `h4`, description). La
+> couverture de l'album est un `.album-ouvrir` qui porte **toutes** les photos :
+> celles de l'album, puis celles de chaque sous-album, légendées du nom de leur
+> sous-album (`data-legendes`). Chaque sous-album a son propre `.album-ouvrir`,
+> titré « Album — Sous-album ». MyTCI relit ce balisage : ne pas renommer ces
+> classes sans mettre à jour `_site_extraire` (server.py).
+
 > ⚠️ **Droit à l'image** : ne publier une photo montrant une personne
 > reconnaissable qu'avec son accord — et celui des représentants légaux pour un
 > mineur. L'avertissement est rappelé dans l'écran d'édition.
